@@ -2,9 +2,9 @@
     $(function() {
 
         // 【工单】控制逻辑
-        $(".main-wrapper").on('dblclick', function() {
-            // 双击后的操作
-            // $(this).trigger('click');
+        $(".main-wrapper").on('dblclick', ".order--item--page--control--dbl", function() {
+            var $that = $(this);
+            $that.find('.order--item--page--control').trigger('click');
         });
         $(".main-wrapper").on('click', ".order--item--page--control", function() {
 

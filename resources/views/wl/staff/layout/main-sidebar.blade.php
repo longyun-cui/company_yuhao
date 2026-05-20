@@ -439,7 +439,7 @@
 
 
             {{----}}
-            @if(in_array($me->staff_category,[0,1,9,31,71]))
+{{--            @if(in_array($me->staff_category,[0,1,9,31,71]))--}}
                 <li class="treeview _none-">
                     <a class="tab-control datatable-control"
                        data-type="create"
@@ -458,7 +458,7 @@
                         <span>数据导出</span>
                     </a>
                 </li>
-            @endif
+{{--            @endif--}}
 
 
 
