@@ -820,13 +820,19 @@
         $target.find('input[name="accounting_cooperative_vehicle_amount"]').val(parseFloat($item.cooperative_vehicle_amount));
         $target.find('input[name="accounting_external_car_price"]').val(parseFloat($item.external_car_price));
 
-        $target.find('input[name="accounting_invoice_total"]').val(parseFloat($item.financial_receipt_for_invoice_total));
         $target.find('input[name="accounting_invoice_amount"]').val(parseFloat($item.financial_receipt_for_invoice_amount));
         $target.find('input[name="accounting_invoice_point"]').val(parseFloat($item.financial_receipt_for_invoice_point));
+        $target.find('input[name="accounting_invoice_total"]').val(parseFloat($item.financial_receipt_for_invoice_total));
 
-        $target.find('input[name="accounting_fee_invoice_total"]').val(parseFloat($item.financial_fee_for_invoice_total));
         $target.find('input[name="accounting_fee_invoice_amount"]').val(parseFloat($item.financial_fee_for_invoice_amount));
         $target.find('input[name="accounting_fee_invoice_point"]').val(parseFloat($item.financial_fee_for_invoice_point));
+        // $target.find('input[name="accounting_fee_invoice_total"]').val(parseFloat($item.financial_fee_for_invoice_total));
+        $target.find('input[name="accounting_invoice_cost"]').val(parseFloat($item.financial_cost_for_invoice));
+
+        $target.find('input[name="accounting_oil_cost"]').val(parseFloat($item.financial_cost_for_oil));
+        $target.find('input[name="accounting_empty_cost"]').val(parseFloat($item.financial_cost_for_empty));
+        $target.find('input[name="accounting_toll_cost"]').val(parseFloat($item.financial_cost_for_toll));
+        $target.find('input[name="accounting_others_cost"]').val(parseFloat($item.financial_cost_for_others));
 
         $target.find('input[name="accounting_oil_total"]').val(parseFloat($item.financial_fee_for_oil_total));
         $target.find('input[name="accounting_oil_card"]').val(parseFloat($item.financial_fee_for_oil_card));
@@ -834,6 +840,11 @@
         $target.find('input[name="accounting_oil_mileage"]').val(parseFloat($item.oil_mileage));
         $target.find('input[name="accounting_oil_consumption"]').val(parseFloat($item.oil_consumption));
         $target.find('input[name="accounting_oil_unit_price"]').val(parseFloat($item.oil_unit_price));
+        $target.find('input[name="accounting_oil_tax_point"]').val(parseFloat($item.oil_tax_point));
+
+        $target.find('input[name="accounting_empty_mileage"]').val(parseFloat($item.empty_mileage));
+        $target.find('input[name="accounting_empty_consumption"]').val(parseFloat($item.empty_consumption));
+        $target.find('input[name="accounting_empty_tax_point"]').val(parseFloat($item.empty_tax_point));
 
         $target.find('input[name="accounting_gas_total"]').val(parseFloat($item.financial_fee_for_gas_total));
         $target.find('input[name="accounting_gas_card"]').val(parseFloat($item.financial_fee_for_gas_card));
@@ -842,9 +853,12 @@
         $target.find('input[name="accounting_gas_consumption"]').val(parseFloat($item.gas_consumption));
         $target.find('input[name="accounting_gas_unit_price"]').val(parseFloat($item.gas_unit_price));
 
+        $target.find('input[name="accounting_toll_total"]').val(parseFloat($item.financial_fee_for_toll_total));
         $target.find('input[name="accounting_toll_etc"]').val(parseFloat($item.financial_fee_for_toll_etc));
         $target.find('input[name="accounting_toll_cash"]').val(parseFloat($item.financial_fee_for_toll_cash));
+        $target.find('input[name="accounting_toll_tax_point"]').val(parseFloat($item.toll_tax_point));
 
+        $target.find('input[name="accounting_urea"]').val(parseFloat($item.financial_fee_for_urea_cost));
         $target.find('input[name="accounting_parking"]').val(parseFloat($item.financial_fee_for_parking));
 
         $target.find('input[name="accounting_salary"]').val(parseFloat($item.financial_fee_for_salary));
@@ -859,6 +873,7 @@
         $target.find('input[name="accounting_transfer"]').val(parseFloat($item.financial_fee_for_transfer_cost));
         $target.find('input[name="accounting_insurance"]').val(parseFloat($item.financial_fee_for_insurance_cost));
         $target.find('input[name="accounting_loan"]').val(parseFloat($item.financial_fee_for_loan_cost));
+        $target.find('input[name="accounting_rent"]').val(parseFloat($item.financial_fee_for_rent_cost));
 
         $target.find('input[name="accounting_others"]').val(parseFloat($item.financial_fee_for_others));
         $target.find('textarea[name="accounting_description"]').val($item.financial_description);
@@ -870,6 +885,11 @@
 
         $target.find('input[name="accounting_statistics_deduction_total"]').val(parseFloat($item.financial_deduction_total));
         $target.find('input[name="accounting_statistics_fine_total"]').val(parseFloat($item.financial_fine_total));
+
+
+        var $income_invoice = parseFloat($item.financial_receipt_for_invoice_total);
+        $target.find('input[name="accounting_statistics_income_invoice"]').val($income_invoice);
+
 
         var $income_should = $statistics_freight_total - parseFloat($item.financial_deduction_total);
         $target.find('input[name="accounting_statistics_income_should"]').val(parseFloat($income_should));
@@ -888,14 +908,25 @@
             $target.find('input[name="accounting_statistics_income_pending"]').val(parseFloat($income_pending));
         }
 
-        var $expense_total = parseFloat($item.financial_expense_total)
-            + parseFloat($item.cooperative_vehicle_amount)
-            + parseFloat($item.external_car_price)
-            + parseFloat($item.financial_fee_for_information);
-        $target.find('input[name="accounting_statistics_fee_total"]').val(parseFloat($expense_total));
+        // var $expense_total = parseFloat($item.financial_expense_total)
+        //     + parseFloat($item.cooperative_vehicle_amount)
+        //     + parseFloat($item.external_car_price)
+        //     + parseFloat($item.financial_fee_for_information);
+        // $target.find('input[name="accounting_statistics_fee_total"]').val(parseFloat($expense_total));
 
-        var $profit = $income_should - parseFloat($expense_total);
-        $target.find('input[name="accounting_statistics_profile"]').val(parseFloat($profit.toFixed(2))).css('color','#00a65a');
+        $target.find('input[name="accounting_statistics_cost_information"]').val(parseFloat($item.financial_fee_for_information));
+        $target.find('input[name="accounting_statistics_cost_invoice"]').val(parseFloat($item.financial_cost_for_invoice));
+        $target.find('input[name="accounting_statistics_cost_oil"]').val(parseFloat($item.financial_cost_for_oil));
+        $target.find('input[name="accounting_statistics_cost_empty"]').val(parseFloat($item.financial_cost_for_empty));
+        $target.find('input[name="accounting_statistics_cost_toll"]').val(parseFloat($item.financial_cost_for_toll));
+        $target.find('input[name="accounting_statistics_cost_driver"]').val(parseFloat($item.financial_cost_for_driver));
+        $target.find('input[name="accounting_statistics_cost_others"]').val(parseFloat($item.financial_cost_for_others));
+        $target.find('input[name="accounting_statistics_cost_total"]').val(parseFloat($item.financial_cost_total));
+
+        $expense_total = parseFloat($item.financial_cost_total);
+
+        var $profit = $income_should + $income_invoice - parseFloat($expense_total);
+        $target.find('input[name="accounting_statistics_profile"]').val(parseFloat($profit.toFixed(2)));
 
     }
 

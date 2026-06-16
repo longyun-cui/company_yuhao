@@ -294,12 +294,12 @@
                             <button type="submit" class="btn btn-default"><i class="fa fa-search"></i></button>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-info pull-right submit--for--order--item-one-click-calculation" style="margin-left:4px;">
-                        <i class="fa fa-calculator"></i> 自动核算
-                    </button>
+{{--                    <button type="submit" class="btn btn-info pull-right submit--for--order--item-one-click-calculation" style="margin-left:4px;">--}}
+{{--                        <i class="fa fa-calculator"></i> 自动核算--}}
+{{--                    </button>--}}
 
                     <button type="submit" class="btn btn-info pull-right submit--for--order--item-accounting-set">
-                        <i class="fa fa-check"></i> 手动提交
+                        <i class="fa fa-check"></i> 提交
                     </button>
                 </div>
             </div>
@@ -319,84 +319,87 @@
                         <th>运费(收)</th>
                         <th>运费油卡(收)</th>
                         <th>串点车费(收)</th>
+                        <th>开票金额(支)</th>
+                        <th>开票税点(支)</th>
+                        <th>开票成本(支)</th>
                         <th>共建车费(支)</th>
                         <th>外请车费(支)</th>
+                        <th>发票金额(收)</th>
+                        <th>发票点数(收)</th>
+                        <th>发票抵扣收入(收)</th>
                         <th>信息费(支)</th>
-                        <th>开票收入(收)</th>
-                        <th>开票金额(收)</th>
-                        <th>开票点数(收)</th>
-                        <th>开票费用(支)</th>
-                        <th>开票金额(支)</th>
-                        <th>开票点数(支)</th>
                     </tr>
                     <tr>
                         <td>
-                            <input type="text" class="form-control" name="accounting_freight_cash" placeholder="运费">
+                            <input type="text" class="form-control text-blue" name="accounting_freight_cash" placeholder="运费" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_freight_oil_card" placeholder="运费油卡" />
+                            <input type="text" class="form-control text-blue" name="accounting_freight_oil_card" placeholder="运费油卡" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_freight_extra_amount" placeholder="串点运费">
-                        </td>
-                        <td>
-                            <input type="text" class="form-control" name="accounting_cooperative_vehicle_amount" placeholder="共建车费">
-                        </td>
-                        <td>
-                            <input type="text" class="form-control" name="accounting_external_car_price" placeholder="外请车价">
-                        </td>
-                        <td>
-                            <input type="text" class="form-control" name="accounting_information" placeholder="信息费" />
-                        </td>
-                        <td class="_none">
-                            <input type="text" class="form-control" name="accounting_administrative" placeholder="管理费" />
-                        </td>
-                        <td>
-                            <input type="text" class="form-control" name="accounting_invoice_total" placeholder="开票费用(收)" />
-                        </td>
-                        <td>
-                            <input type="text" class="form-control" name="accounting_invoice_amount" placeholder="开票金额(收)" />
-                        </td>
-                        <td>
-                            <input type="text" class="form-control" name="accounting_invoice_point" placeholder="开票点数(收)" />
-                        </td>
-                        <td>
-                            <input type="text" class="form-control" name="accounting_fee_invoice_total" placeholder="开票费用(支)" />
+                            <input type="text" class="form-control text-blue" name="accounting_freight_extra_amount" placeholder="串点运费" />
                         </td>
                         <td>
                             <input type="text" class="form-control" name="accounting_fee_invoice_amount" placeholder="开票金额(支)" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_fee_invoice_point" placeholder="票点(支)" />
+                            <input type="text" class="form-control" name="accounting_fee_invoice_point" placeholder="开票税点(支)" />
                         </td>
 {{--                        <td>--}}
-{{--                            <input type="text" class="form-control" name="accounting_administrative" placeholder="管理费" />--}}
+{{--                            <input type="text" class="form-control text-red" name="accounting_fee_invoice_total" placeholder="开票成本(支)" readonly />--}}
 {{--                        </td>--}}
+                        <td>
+                            <input type="text" class="form-control text-red" name="accounting_invoice_cost" placeholder="开票成本(支)" readonly />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control text-orange" name="accounting_cooperative_vehicle_amount" placeholder="共建车费(支)" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control text-orange" name="accounting_external_car_price" placeholder="外请车价(支)" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control" name="accounting_invoice_amount" placeholder="发票金额(收)" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control" name="accounting_invoice_point" placeholder="开票税点(收)" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control text-green" name="accounting_invoice_total" placeholder="发票抵扣收入(收)" readonly />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control" name="accounting_information" placeholder="信息费" />
+                        </td>
 
                     </tr>
                     <tr style="margin-top:8px;">
-                        <th>总油费</th>
-                        <th>油卡</th>
-                        <th>油费现金</th>
+                        <th>油气卡(支)</th>
+                        <th>油气现金(支)</th>
+                        <th>总油气费(支)</th>
                         <th>公里数</th>
-                        <th>油耗</th>
-                        <th>油费单价</th>
-                        <th>总气费</th>
-                        <th>气卡</th>
-                        <th>气费现金</th>
-                        <th>公里数</th>
-                        <th>气耗</th>
-                        <th>气费单价</th>
+                        <th>油气耗</th>
+                        <th>油气单价</th>
+                        <th>油气·税点</th>
+                        <th>油气费(成本)</th>
+                        <th>空放-公里数</th>
+                        <th>空放-油气耗</th>
+                        <th>空放-油气·税点</th>
+                        <th>空放-油气费(成本)</th>
+{{--                        <th>总气费</th>--}}
+{{--                        <th>气卡</th>--}}
+{{--                        <th>气费现金</th>--}}
+{{--                        <th>公里数</th>--}}
+{{--                        <th>气耗</th>--}}
+{{--                        <th>气费单价</th>--}}
                     </tr>
                     <tr>
                         <td>
-                            <input type="text" class="form-control" name="accounting_oil_total" placeholder="总油费" />
+                            <input type="text" class="form-control" name="accounting_oil_card" placeholder="油气卡" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_oil_card" placeholder="油卡" />
+                            <input type="text" class="form-control" name="accounting_oil_cash" placeholder="油气现金" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_oil_cash" placeholder="油费现金" />
+                            <input type="text" class="form-control" name="accounting_oil_total" placeholder="总油费" readonly />
                         </td>
                         <td>
                             <input type="text" class="form-control" name="accounting_oil_mileage" placeholder="公里数" />
@@ -408,41 +411,52 @@
                             <input type="text" class="form-control" name="accounting_oil_unit_price" placeholder="油费单价" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_gas_total" placeholder="总气费" />
+                            <input type="text" class="form-control" name="accounting_oil_tax_point" placeholder="税费折扣" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_gas_card" placeholder="气卡" />
+                            <input type="text" class="form-control color-red" name="accounting_oil_cost" placeholder="油气费(成本)" readonly />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_gas_cash" placeholder="气费现金" />
+                            <input type="text" class="form-control" name="accounting_empty_mileage" placeholder="空放公里数" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_gas_mileage" placeholder="公里数" />
+                            <input type="text" class="form-control" name="accounting_empty_consumption" placeholder="空放油耗" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_gas_consumption" placeholder="气耗" />
+                            <input type="text" class="form-control" name="accounting_empty_tax_point" placeholder="空放税费折扣" />
                         </td>
                         <td>
-                            <input type="text" class="form-control" name="accounting_gas_unit_price" placeholder="气费单价" />
+                            <input type="text" class="form-control color-red" name="accounting_empty_cost" placeholder="空放油气费(成本)" readonly />
                         </td>
+{{--                        <td>--}}
+{{--                            <input type="text" class="form-control" name="accounting_gas_total" placeholder="总气费" />--}}
+{{--                        </td>--}}
+{{--                        <td>--}}
+{{--                            <input type="text" class="form-control" name="accounting_gas_card" placeholder="气卡" />--}}
+{{--                        </td>--}}
+{{--                        <td>--}}
+{{--                            <input type="text" class="form-control" name="accounting_gas_cash" placeholder="气费现金" />--}}
+{{--                        </td>--}}
+{{--                        <td>--}}
+{{--                            <input type="text" class="form-control" name="accounting_gas_mileage" placeholder="公里数" />--}}
+{{--                        </td>--}}
+{{--                        <td>--}}
+{{--                            <input type="text" class="form-control" name="accounting_gas_consumption" placeholder="气耗" />--}}
+{{--                        </td>--}}
+{{--                        <td>--}}
+{{--                            <input type="text" class="form-control" name="accounting_gas_unit_price" placeholder="气费单价" />--}}
+{{--                        </td>--}}
 
                     </tr>
 
-                    <tr>
-                        <th>路费-ETC</th>
-                        <th>路费-现金</th>
+                    <tr style="margin-top:8px;">
+                        <th>路费-ETC(支)</th>
+                        <th>路费-现金(支)</th>
+                        <th>总路费(支)</th>
+                        <th>路费·税点</th>
+                        <th>路费(成本)</th>
                         <th>停车费</th>
-                        <th>工资</th>
-                        <th>奖金</th>
-                        <th>维修费</th>
-                        <th>保养费</th>
-                        <th>审车费</th>
-                        <th>过户费</th>
-                        <th>保险费</th>
-                        <th>贷款费用</th>
-                        <th>其他费用</th>
                     </tr>
-
                     <tr>
                         <td>
                             <input type="text" class="form-control" name="accounting_toll_etc" placeholder="路费-ETC" />
@@ -451,8 +465,35 @@
                             <input type="text" class="form-control" name="accounting_toll_cash" placeholder="路费-现金" />
                         </td>
                         <td>
+                            <input type="text" class="form-control" name="accounting_toll_total" placeholder="总路费" readonly />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control" name="accounting_toll_tax_point" placeholder="路费·税点" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control text-red" name="accounting_toll_cost" placeholder="路费(成本)" />
+                        </td>
+                        <td>
                             <input type="text" class="form-control" name="accounting_parking" placeholder="停车费">
                         </td>
+                    </tr>
+
+
+                    <tr style="margin-top:8px;">
+                        <th>工资(支)</th>
+                        <th>奖金(支)</th>
+                        <th>维修费(支)</th>
+                        <th>保养费(支)</th>
+                        <th>审车费(支)</th>
+                        <th>过户费(支)</th>
+                        <th>保险费(支)</th>
+                        <th>尿素费(支)</th>
+                        <th>贷款费(支)</th>
+                        <th>租金费(支)</th>
+                        <th>管理费(支)</th>
+                        <th>其他费用</th>
+                    </tr>
+                    <tr>
                         <td>
                             <input type="text" class="form-control" name="accounting_salary" placeholder="工资" />
                         </td>
@@ -475,7 +516,16 @@
                             <input type="text" class="form-control" name="accounting_insurance" placeholder="保险费" />
                         </td>
                         <td>
+                            <input type="text" class="form-control" name="accounting_urea" placeholder="尿素费">
+                        </td>
+                        <td>
                             <input type="text" class="form-control" name="accounting_loan" placeholder="贷款费用" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control" name="accounting_rent" placeholder="租金费用" />
+                        </td>
+                        <td>
+                            <input type="text" class="form-control" name="accounting_administrative" placeholder="管理费" />
                         </td>
                         <td>
                             <input type="text" class="form-control" name="accounting_others" placeholder="其他费用" />
@@ -485,55 +535,87 @@
                         </td>
                     </tr>
 
-                    <tr>
-                        <th>统计</th>
+
+                    <tr style="margin-top:8px;">
                         <th>总运费(收)</th>
                         <th><i class="fa fa-info-circle text-red"></i> 订单扣款</th>
-                        <th><i class="fa fa-times-circle text-orange"></i> 司机罚款</th>
+{{--                        <th><i class="fa fa-times-circle text-orange"></i> 司机罚款</th>--}}
                         <th>应收款</th>
-                        <th><i class="fa fa-sign-in text-green"></i> 已收款</th>
-                        <th><i class="fa fa-calendar-minus-o text-red"></i> 待收款</th>
-                        <th><i class="fa fa-sign-out text-red"></i> 总支出</th>
-                        <th>利润</th>
-                        <th>共建利润</th>
-                        <th></th>
-                        <th></th>
+                        <th><i class="fa fa-sign-in text-green"></i> 收费抵扣(收入)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 信息费(成本)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 税费(成本)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 油气(成本)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 空放(成本)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 路费(成本)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 司机(成本)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 其他(成本)</th>
+                        <th><i class="fa fa-sign-out text-red"></i> 总成本</th>
                     </tr>
 
                     <tr class='statistics-row'>
                         <td>
-                            <input readonly type="text" class="form-control" value="统计" placeholder="统计" />
+                            <input readonly type="text" class="form-control text-blue" name="accounting_statistics_freight_total" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_freight_total" style="color:#0073b7;" />
+                            <input readonly type="text" class="form-control text-blue" name="accounting_statistics_deduction_total" />
+                        </td>
+{{--                        <td>--}}
+{{--                            <input readonly type="text" class="form-control text-orange" name="accounting_statistics_fine_total" />--}}
+{{--                        </td>--}}
+                        <td>
+                            <input readonly type="text" class="form-control text-blue" name="accounting_statistics_income_should" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_deduction_total" style="color:#dd4b39 ;" />
+                            <input readonly type="text" class="form-control text-green" name="accounting_statistics_income_invoice" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_fine_total" style="color:orange;" />
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_information" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_income_should" style="color:#0073b7;" />
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_invoice" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_income_total" style="color:#0073b7;" />
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_oil" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_income_pending" style="color:#dd4b39;" />
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_empty" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_fee_total" style="color:#dd4b39;" />
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_toll" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_profile" />
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_driver" />
                         </td>
                         <td>
-                            <input readonly type="text" class="form-control" name="accounting_statistics_cooperative_profile" />
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_others" />
                         </td>
                         <td>
+                            <input readonly type="text" class="form-control text-red" name="accounting_statistics_cost_total" />
+                        </td>
+{{--                        <td>--}}
+{{--                            <input readonly type="text" class="form-control" name="accounting_statistics_fee_total" />--}}
+{{--                        </td>--}}
+                    </tr>
+
+                    <tr>
+                        <th><i class="fa fa-sign-in text-green"></i> 已收款</th>
+                        <th><i class="fa fa-calendar-minus-o text-orange"></i> 待收款</th>
+                        <th>利润</th>
+                        <th>共建利润</th>
+                    </tr>
+
+                    <tr class='statistics-row'>
+                        <td>
+                            <input readonly type="text" class="form-control text-blue" name="accounting_statistics_income_total" />
                         </td>
                         <td>
+                            <input readonly type="text" class="form-control text-orange" name="accounting_statistics_income_pending" />
+                        </td>
+                        <td>
+                            <input readonly type="text" class="form-control text-green" name="accounting_statistics_profile" />
+                        </td>
+                        <td>
+                            <input readonly type="text" class="form-control text-green" name="accounting_statistics_cooperative_profile" />
                         </td>
                     </tr>
 

@@ -3073,7 +3073,7 @@ class WLStaffOrderRepository {
         {
             $operation = [];
             $operation['field'] = 'freight_extra_amount';
-            $operation['title'] = '共建车费';
+            $operation['title'] = '外请车费';
             $operation['before'] = (float)$order->external_car_price;
             $operation['after'] = $external_car_price;
             $operation_record_data[] = $operation;
@@ -3082,101 +3082,103 @@ class WLStaffOrderRepository {
         }
 
 
-        // 开票费用(收入)
-        $financial_receipt_for_invoice_total = (float)$post_data['accounting_invoice_total'];
-        if((float)$order->financial_receipt_for_invoice_total != $financial_receipt_for_invoice_total)
-        {
-            $operation = [];
-            $operation['field'] = 'financial_receipt_for_invoice_total';
-            $operation['title'] = '开票金额';
-            $operation['before'] = (float)$order->financial_receipt_for_invoice_total;
-            $operation['after'] = $financial_receipt_for_invoice_total;
-            $operation_record_data[] = $operation;
-
-            $order_update_date['financial_receipt_for_invoice_total'] = $financial_receipt_for_invoice_total;
-        }
-        // 开票金额
+        // 发票金额(收入)
         $financial_receipt_for_invoice_amount = (float)$post_data['accounting_invoice_amount'];
         if((float)$order->financial_receipt_for_invoice_amount != $financial_receipt_for_invoice_amount)
         {
             $operation = [];
             $operation['field'] = 'financial_receipt_for_invoice_amount';
-            $operation['title'] = '开票金额';
+            $operation['title'] = '发票金额(收)';
             $operation['before'] = (float)$order->financial_receipt_for_invoice_amount;
             $operation['after'] = $financial_receipt_for_invoice_amount;
             $operation_record_data[] = $operation;
 
             $order_update_date['financial_receipt_for_invoice_amount'] = $financial_receipt_for_invoice_amount;
         }
-        // 开票点数
+        // 发票税点(收入)
         $financial_receipt_for_invoice_point = (float)$post_data['accounting_invoice_point'];
         if((float)$order->financial_receipt_for_invoice_point != $financial_receipt_for_invoice_point)
         {
             $operation = [];
             $operation['field'] = 'financial_receipt_for_invoice_point';
-            $operation['title'] = '开票点数';
+            $operation['title'] = '发票税点(收)';
             $operation['before'] = (float)$order->financial_receipt_for_invoice_point;
             $operation['after'] = $financial_receipt_for_invoice_point;
             $operation_record_data[] = $operation;
 
             $order_update_date['financial_receipt_for_invoice_point'] = $financial_receipt_for_invoice_point;
         }
-
-
-        // 开票费用(支出)
-        $financial_fee_for_invoice_total = (float)$post_data['accounting_fee_invoice_total'];
-        if((float)$order->financial_fee_for_invoice_total != $financial_fee_for_invoice_total)
+        // 发票抵扣收入(收入)
+//        $financial_receipt_for_invoice_total = (float)$post_data['accounting_invoice_total'];
+        $financial_receipt_for_invoice_total = round($financial_receipt_for_invoice_amount * $financial_receipt_for_invoice_point);
+        if((float)$order->financial_receipt_for_invoice_total != $financial_receipt_for_invoice_total)
         {
             $operation = [];
-            $operation['field'] = 'financial_fee_for_invoice_total';
-            $operation['title'] = '开票金额';
-            $operation['before'] = (float)$order->financial_fee_for_invoice_total;
-            $operation['after'] = $financial_fee_for_invoice_total;
+            $operation['field'] = 'financial_receipt_for_invoice_total';
+            $operation['title'] = '发票抵扣收入(收)';
+            $operation['before'] = (float)$order->financial_receipt_for_invoice_total;
+            $operation['after'] = $financial_receipt_for_invoice_total;
             $operation_record_data[] = $operation;
 
-            $order_update_date['financial_fee_for_invoice_total'] = $financial_fee_for_invoice_total;
+            $order_update_date['financial_receipt_for_invoice_total'] = $financial_receipt_for_invoice_total;
         }
-        // 开票金额
+
+
+        // 开票金额(支出)
         $financial_fee_for_invoice_amount = (float)$post_data['accounting_fee_invoice_amount'];
         if((float)$order->financial_fee_for_invoice_amount != $financial_fee_for_invoice_amount)
         {
             $operation = [];
             $operation['field'] = 'financial_fee_for_invoice_amount';
-            $operation['title'] = '开票金额';
+            $operation['title'] = '开票金额(支)';
             $operation['before'] = (float)$order->financial_fee_for_invoice_amount;
             $operation['after'] = $financial_fee_for_invoice_amount;
             $operation_record_data[] = $operation;
 
             $order_update_date['financial_fee_for_invoice_amount'] = $financial_fee_for_invoice_amount;
         }
-        // 开票点数
+        // 开票税点(支出)
         $financial_fee_for_invoice_point = (float)$post_data['accounting_fee_invoice_point'];
         if((float)$order->financial_fee_for_invoice_point != $financial_fee_for_invoice_point)
         {
             $operation = [];
             $operation['field'] = 'financial_fee_for_invoice_point';
-            $operation['title'] = '开票点数';
+            $operation['title'] = '开票税点(支)';
             $operation['before'] = (float)$order->financial_fee_for_invoice_point;
-            $operation['after'] = v;
+            $operation['after'] = $financial_fee_for_invoice_point;
             $operation_record_data[] = $operation;
 
             $order_update_date['financial_fee_for_invoice_point'] = $financial_fee_for_invoice_point;
         }
-
-
-        // 总油费
-        $financial_fee_for_oil_total = (float)$post_data['accounting_oil_total'];
-        if((float)$order->financial_fee_for_oil_total != $financial_fee_for_oil_total)
+        // 开票支出(支出)
+//        $financial_fee_for_invoice_total = (float)$post_data['accounting_fee_invoice_total'];
+//        if((float)$order->financial_fee_for_invoice_total != $financial_fee_for_invoice_total)
+//        {
+//            $operation = [];
+//            $operation['field'] = 'financial_fee_for_invoice_total';
+//            $operation['title'] = '开票成本(支)';
+//            $operation['before'] = (float)$order->financial_fee_for_invoice_total;
+//            $operation['after'] = $financial_fee_for_invoice_total;
+//            $operation_record_data[] = $operation;
+//
+//            $order_update_date['financial_fee_for_invoice_total'] = $financial_fee_for_invoice_total;
+//        }
+        // 开票成本(支出)
+        $financial_cost_for_invoice = round($financial_fee_for_invoice_amount * $financial_fee_for_invoice_point);
+        if((float)$order->financial_cost_for_invoice != $financial_cost_for_invoice)
         {
             $operation = [];
-            $operation['field'] = 'financial_fee_for_oil_total';
-            $operation['title'] = '总油费';
-            $operation['before'] = (float)$order->financial_fee_for_oil_total;
-            $operation['after'] = $financial_fee_for_oil_total;
+            $operation['field'] = 'financial_cost_for_invoice';
+            $operation['title'] = '开票成本(支)';
+            $operation['before'] = (float)$order->financial_cost_for_invoice;
+            $operation['after'] = $financial_cost_for_invoice;
             $operation_record_data[] = $operation;
 
-            $order_update_date['financial_fee_for_oil_total'] = $financial_fee_for_oil_total;
+            $order_update_date['financial_cost_for_invoice'] = $financial_cost_for_invoice;
         }
+
+
+
         // 油费-油卡
         $financial_fee_for_oil_card = (float)$post_data['accounting_oil_card'];
         if((float)$order->financial_fee_for_oil_card != $financial_fee_for_oil_card)
@@ -3202,6 +3204,20 @@ class WLStaffOrderRepository {
             $operation_record_data[] = $operation;
 
             $order_update_date['financial_fee_for_oil_cash'] = $financial_fee_for_oil_cash;
+        }
+        // 总油气费
+//        $financial_fee_for_oil_total = (float)$post_data['accounting_oil_total'];
+        $financial_fee_for_oil_total = (float)($financial_fee_for_oil_card + $financial_fee_for_oil_cash);
+        if((float)$order->financial_fee_for_oil_total != $financial_fee_for_oil_total)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_fee_for_oil_total';
+            $operation['title'] = '总油气费';
+            $operation['before'] = (float)$order->financial_fee_for_oil_total;
+            $operation['after'] = $financial_fee_for_oil_total;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_fee_for_oil_total'] = $financial_fee_for_oil_total;
         }
         // 油费-公里数
         $oil_mileage = (int)$post_data['accounting_oil_mileage'];
@@ -3242,86 +3258,166 @@ class WLStaffOrderRepository {
 
             $order_update_date['oil_unit_price'] = $oil_unit_price;
         }
-
-
-        // 总气费
-        $financial_fee_for_gas_total = (float)$post_data['accounting_gas_total'];
-        if((float)$order->financial_fee_for_gas_total != $financial_fee_for_gas_total)
+        // 油费-税点折扣
+        $oil_tax_point = (float)$post_data['accounting_oil_tax_point'];
+        if((float)$order->oil_tax_point != $oil_tax_point)
         {
             $operation = [];
-            $operation['field'] = 'financial_fee_for_gas_total';
-            $operation['title'] = '总气费';
-            $operation['before'] = (float)$order->financial_fee_for_gas_total;
-            $operation['after'] = $financial_fee_for_gas_total;
+            $operation['field'] = 'oil_tax_point';
+            $operation['title'] = '油费-税费折扣';
+            $operation['before'] = (float)$order->oil_tax_point;
+            $operation['after'] = $oil_tax_point;
             $operation_record_data[] = $operation;
 
-            $order_update_date['financial_fee_for_gas_total'] = $financial_fee_for_gas_total;
+            $order_update_date['oil_tax_point'] = $oil_tax_point;
         }
-        // 气费-气卡
-        $financial_fee_for_gas_card = (float)$post_data['accounting_gas_card'];
-        if((float)$order->financial_fee_for_gas_card != $financial_fee_for_gas_card)
+        // 油费-成本
+        $financial_cost_for_oil = round($oil_mileage * $oil_consumption * $oil_unit_price * $oil_tax_point);
+        if((float)$order->financial_cost_for_oil != $financial_cost_for_oil)
         {
             $operation = [];
-            $operation['field'] = 'financial_fee_for_gas_card';
-            $operation['title'] = '气费-气卡';
-            $operation['before'] = (float)$order->financial_fee_for_gas_card;
-            $operation['after'] = $financial_fee_for_gas_card;
+            $operation['field'] = 'financial_cost_for_oil';
+            $operation['title'] = '油费-成本';
+            $operation['before'] = (float)$order->financial_cost_for_oil;
+            $operation['after'] = $financial_cost_for_oil;
             $operation_record_data[] = $operation;
 
-            $order_update_date['financial_fee_for_gas_card'] = $financial_fee_for_gas_card;
+            $order_update_date['financial_cost_for_oil'] = $financial_cost_for_oil;
         }
-        // 气费-现金
-        $financial_fee_for_gas_cash = (float)$post_data['accounting_gas_cash'];
-        if((float)$order->financial_fee_for_gas_cash != $financial_fee_for_gas_cash)
+
+
+        // 空放-公里数
+        $empty_mileage = (int)$post_data['accounting_empty_mileage'];
+        if((float)$order->empty_mileage != $empty_mileage)
         {
             $operation = [];
-            $operation['field'] = 'financial_fee_for_gas_cash';
-            $operation['title'] = '气费-现金';
-            $operation['before'] = (float)$order->financial_fee_for_gas_cash;
-            $operation['after'] = $financial_fee_for_gas_cash;
+            $operation['field'] = 'empty_mileage';
+            $operation['title'] = '空放-公里数';
+            $operation['before'] = (int)$order->empty_mileage;
+            $operation['after'] = $empty_mileage;
             $operation_record_data[] = $operation;
 
-            $order_update_date['financial_fee_for_gas_cash'] = $financial_fee_for_gas_cash;
+            $order_update_date['empty_mileage'] = $empty_mileage;
         }
-        // 气费-公里数
-        $gas_mileage = (int)$post_data['accounting_gas_mileage'];
-        if((float)$order->gas_mileage != $gas_mileage)
+        // 空放-油耗
+        $empty_consumption = (float)$post_data['accounting_empty_consumption'];
+        if((float)$order->empty_consumption != $empty_consumption)
         {
             $operation = [];
-            $operation['field'] = 'gas_mileage';
-            $operation['title'] = '气费-公里数';
-            $operation['before'] = (int)$order->gas_mileage;
-            $operation['after'] = $gas_mileage;
+            $operation['field'] = 'empty_consumption';
+            $operation['title'] = '空放-油耗';
+            $operation['before'] = (float)$order->empty_consumption;
+            $operation['after'] = $empty_consumption;
             $operation_record_data[] = $operation;
 
-            $order_update_date['gas_mileage'] = $gas_mileage;
+            $order_update_date['empty_consumption'] = $empty_consumption;
         }
-        // 气费-气耗
-        $gas_consumption = (float)$post_data['accounting_gas_consumption'];
-        if((float)$order->gas_consumption != $gas_consumption)
+        // 空放-税点折扣
+        $empty_tax_point = (float)$post_data['accounting_empty_tax_point'];
+        if((float)$order->empty_tax_point != $empty_tax_point)
         {
             $operation = [];
-            $operation['field'] = 'gas_consumption';
-            $operation['title'] = '气费-气耗';
-            $operation['before'] = (float)$order->gas_consumption;
-            $operation['after'] = $gas_consumption;
+            $operation['field'] = 'empty_tax_point';
+            $operation['title'] = '空放-税费折扣';
+            $operation['before'] = (float)$order->empty_tax_point;
+            $operation['after'] = $empty_tax_point;
             $operation_record_data[] = $operation;
 
-            $order_update_date['gas_consumption'] = $gas_consumption;
+            $order_update_date['empty_tax_point'] = $empty_tax_point;
         }
-        // 气费-单价
-        $gas_unit_price = (float)$post_data['accounting_gas_unit_price'];
-        if((float)$order->gas_unit_price != $gas_unit_price)
+        // 空放-成本
+        $financial_cost_for_empty = round($empty_mileage * $empty_consumption * $oil_unit_price * $empty_tax_point);
+        if((float)$order->financial_cost_for_empty != $financial_cost_for_empty)
         {
             $operation = [];
-            $operation['field'] = 'gas_unit_price';
-            $operation['title'] = '气费-单价';
-            $operation['before'] = (float)$order->gas_unit_price;
-            $operation['after'] = $gas_unit_price;
+            $operation['field'] = 'financial_cost_for_empty';
+            $operation['title'] = '空放-成本';
+            $operation['before'] = (float)$order->financial_cost_for_empty;
+            $operation['after'] = $financial_cost_for_empty;
             $operation_record_data[] = $operation;
 
-            $order_update_date['gas_unit_price'] = $gas_unit_price;
+            $order_update_date['financial_cost_for_empty'] = $financial_cost_for_empty;
         }
+
+
+//        // 总气费
+//        $financial_fee_for_gas_total = (float)$post_data['accounting_gas_total'];
+//        if((float)$order->financial_fee_for_gas_total != $financial_fee_for_gas_total)
+//        {
+//            $operation = [];
+//            $operation['field'] = 'financial_fee_for_gas_total';
+//            $operation['title'] = '总气费';
+//            $operation['before'] = (float)$order->financial_fee_for_gas_total;
+//            $operation['after'] = $financial_fee_for_gas_total;
+//            $operation_record_data[] = $operation;
+//
+//            $order_update_date['financial_fee_for_gas_total'] = $financial_fee_for_gas_total;
+//        }
+//        // 气费-气卡
+//        $financial_fee_for_gas_card = (float)$post_data['accounting_gas_card'];
+//        if((float)$order->financial_fee_for_gas_card != $financial_fee_for_gas_card)
+//        {
+//            $operation = [];
+//            $operation['field'] = 'financial_fee_for_gas_card';
+//            $operation['title'] = '气费-气卡';
+//            $operation['before'] = (float)$order->financial_fee_for_gas_card;
+//            $operation['after'] = $financial_fee_for_gas_card;
+//            $operation_record_data[] = $operation;
+//
+//            $order_update_date['financial_fee_for_gas_card'] = $financial_fee_for_gas_card;
+//        }
+//        // 气费-现金
+//        $financial_fee_for_gas_cash = (float)$post_data['accounting_gas_cash'];
+//        if((float)$order->financial_fee_for_gas_cash != $financial_fee_for_gas_cash)
+//        {
+//            $operation = [];
+//            $operation['field'] = 'financial_fee_for_gas_cash';
+//            $operation['title'] = '气费-现金';
+//            $operation['before'] = (float)$order->financial_fee_for_gas_cash;
+//            $operation['after'] = $financial_fee_for_gas_cash;
+//            $operation_record_data[] = $operation;
+//
+//            $order_update_date['financial_fee_for_gas_cash'] = $financial_fee_for_gas_cash;
+//        }
+//        // 气费-公里数
+//        $gas_mileage = (int)$post_data['accounting_gas_mileage'];
+//        if((float)$order->gas_mileage != $gas_mileage)
+//        {
+//            $operation = [];
+//            $operation['field'] = 'gas_mileage';
+//            $operation['title'] = '气费-公里数';
+//            $operation['before'] = (int)$order->gas_mileage;
+//            $operation['after'] = $gas_mileage;
+//            $operation_record_data[] = $operation;
+//
+//            $order_update_date['gas_mileage'] = $gas_mileage;
+//        }
+//        // 气费-气耗
+//        $gas_consumption = (float)$post_data['accounting_gas_consumption'];
+//        if((float)$order->gas_consumption != $gas_consumption)
+//        {
+//            $operation = [];
+//            $operation['field'] = 'gas_consumption';
+//            $operation['title'] = '气费-气耗';
+//            $operation['before'] = (float)$order->gas_consumption;
+//            $operation['after'] = $gas_consumption;
+//            $operation_record_data[] = $operation;
+//
+//            $order_update_date['gas_consumption'] = $gas_consumption;
+//        }
+//        // 气费-单价
+//        $gas_unit_price = (float)$post_data['accounting_gas_unit_price'];
+//        if((float)$order->gas_unit_price != $gas_unit_price)
+//        {
+//            $operation = [];
+//            $operation['field'] = 'gas_unit_price';
+//            $operation['title'] = '气费-单价';
+//            $operation['before'] = (float)$order->gas_unit_price;
+//            $operation['after'] = $gas_unit_price;
+//            $operation_record_data[] = $operation;
+//
+//            $order_update_date['gas_unit_price'] = $gas_unit_price;
+//        }
 
 
         // 路费-ETC
@@ -3350,6 +3446,50 @@ class WLStaffOrderRepository {
 
             $order_update_date['financial_fee_for_toll_cash'] = $financial_fee_for_toll_cash;
         }
+        // 路费-税点折扣
+        $toll_tax_point = (float)$post_data['accounting_toll_tax_point'];
+        if((float)$order->toll_tax_point != $toll_tax_point)
+        {
+            $operation = [];
+            $operation['field'] = 'empty_tax_point';
+            $operation['title'] = '路费-税费折扣';
+            $operation['before'] = (float)$order->toll_tax_point;
+            $operation['after'] = $toll_tax_point;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['toll_tax_point'] = $toll_tax_point;
+        }
+        // 总路费
+//        $financial_fee_for_toll_total = (float)$post_data['accounting_toll_etc'];
+        $financial_fee_for_toll_total = (float)($financial_fee_for_toll_etc + $financial_fee_for_toll_cash);
+        if((float)$order->financial_fee_for_toll_total != $financial_fee_for_toll_total)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_fee_for_toll_total';
+            $operation['title'] = '总路费';
+            $operation['before'] = (float)$order->financial_fee_for_toll_total;
+            $operation['after'] = $financial_fee_for_toll_total;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_fee_for_toll_total'] = $financial_fee_for_toll_total;
+        }
+        // 路费成本
+        $financial_cost_for_toll = round((($financial_fee_for_toll_etc + $financial_fee_for_toll_cash) * $toll_tax_point));
+        if((float)$order->financial_cost_for_toll != $financial_cost_for_toll)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_cost_for_toll';
+            $operation['title'] = '路费-成本';
+            $operation['before'] = (float)$order->financial_cost_for_toll;
+            $operation['after'] = $financial_cost_for_toll;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_cost_for_toll'] = $financial_cost_for_toll;
+        }
+
+//
+
+
         // 停车费
         $financial_fee_for_parking = (float)$post_data['accounting_parking'];
         if((float)$order->financial_fee_for_parking != $financial_fee_for_parking)
@@ -3363,6 +3503,7 @@ class WLStaffOrderRepository {
 
             $order_update_date['financial_fee_for_parking'] = $financial_fee_for_parking;
         }
+
         // 工资
         $financial_fee_for_salary = (float)$post_data['accounting_salary'];
         if((float)$order->financial_fee_for_salary != $financial_fee_for_salary)
@@ -3389,6 +3530,20 @@ class WLStaffOrderRepository {
 
             $order_update_date['financial_fee_for_bonus'] = $financial_fee_for_bonus;
         }
+        // 司机成本
+        $financial_cost_for_driver = round($financial_fee_for_salary + $financial_fee_for_bonus);
+        if((float)$order->financial_cost_for_driver != $financial_cost_for_driver)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_cost_for_driver';
+            $operation['title'] = '司机成本';
+            $operation['before'] = (float)$order->financial_cost_for_driver;
+            $operation['after'] = $financial_cost_for_driver;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_cost_for_driver'] = $financial_cost_for_driver;
+        }
+
         // 维修费
         $financial_fee_for_repair_cost = (float)$post_data['accounting_repair'];
         if((float)$order->financial_fee_for_repair_cost != $financial_fee_for_repair_cost)
@@ -3454,6 +3609,21 @@ class WLStaffOrderRepository {
 
             $order_update_date['financial_fee_for_insurance_cost'] = $financial_fee_for_insurance_cost;
         }
+
+        // 尿素费
+        $financial_fee_for_urea_cost = (float)$post_data['accounting_urea'];
+        if((float)$order->financial_fee_for_urea_cost != $financial_fee_for_urea_cost)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_fee_for_urea_cost';
+            $operation['title'] = '尿素费';
+            $operation['before'] = (float)$order->financial_fee_for_urea_cost;
+            $operation['after'] = $financial_fee_for_urea_cost;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_fee_for_urea_cost'] = $financial_fee_for_urea_cost;
+        }
+
         // 贷款费用
         $financial_fee_for_loan_cost = (float)$post_data['accounting_loan'];
         if((float)$order->financial_fee_for_loan_cost != $financial_fee_for_loan_cost)
@@ -3466,6 +3636,19 @@ class WLStaffOrderRepository {
             $operation_record_data[] = $operation;
 
             $order_update_date['financial_fee_for_loan_cost'] = $financial_fee_for_loan_cost;
+        }
+        // 租金费用
+        $financial_fee_for_rent_cost = (float)$post_data['accounting_rent'];
+        if((float)$order->financial_fee_for_rent_cost != $financial_fee_for_rent_cost)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_fee_for_loan_cost';
+            $operation['title'] = '租金费用';
+            $operation['before'] = (float)$order->financial_fee_for_rent_cost;
+            $operation['after'] = $financial_fee_for_rent_cost;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_fee_for_rent_cost'] = $financial_fee_for_rent_cost;
         }
         // 信息费
         $financial_fee_for_information = (float)$post_data['accounting_information'];
@@ -3506,6 +3689,50 @@ class WLStaffOrderRepository {
 
             $order_update_date['financial_fee_for_others'] = $financial_fee_for_others;
         }
+        // 其他成本
+        $financial_cost_for_others = round($financial_fee_for_parking
+            + $financial_fee_for_repair_cost
+            + $financial_fee_for_maintenance_cost
+            + $financial_fee_for_inspection_cost
+            + $financial_fee_for_transfer_cost
+            + $financial_fee_for_insurance_cost
+            + $financial_fee_for_urea_cost
+            + $financial_fee_for_loan_cost
+            + $financial_fee_for_rent_cost
+            + $financial_fee_for_administrative
+            + $financial_fee_for_others);
+        if((float)$order->financial_cost_for_others != $financial_cost_for_others)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_cost_for_others';
+            $operation['title'] = '其他成本';
+            $operation['before'] = (float)$order->financial_cost_for_others;
+            $operation['after'] = $financial_cost_for_others;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_cost_for_others'] = $financial_cost_for_others;
+        }
+        // 总成本
+        $financial_cost_total = round($financial_cost_for_invoice
+        + $financial_cost_for_oil
+            + $financial_cost_for_empty
+            + $financial_cost_for_toll
+            + $financial_cost_for_driver
+            + $financial_cost_for_others
+            + $financial_fee_for_information);
+        if((float)$order->financial_cost_total != $financial_cost_total)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_cost_total';
+            $operation['title'] = '总成本';
+            $operation['before'] = (float)$order->financial_cost_total;
+            $operation['after'] = $financial_cost_total;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_cost_total'] = $financial_cost_total;
+        }
+
+
         // 费用备注
         $financial_description = trim($post_data['accounting_description']);
         if((empty($order->financial_description) && !empty($financial_description)) || (!empty($order->financial_description) && (trim($order->financial_description) != $financial_description)))

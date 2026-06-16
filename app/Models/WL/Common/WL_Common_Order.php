@@ -125,26 +125,45 @@ class WL_Common_Order extends Model
         'financial_fine_for_others',
 
 
+        'financial_cost_total',
+        'financial_cost_for_invoice',
+        'financial_cost_for_oil',
+        'financial_cost_for_empty',
+        'financial_cost_for_toll',
+        'financial_cost_for_driver',
+        'financial_cost_for_others',
+
+        'financial_profile',
+
         'financial_fee_total',
 
         'financial_fee_for_invoice_total',
         'financial_fee_for_invoice_amount',
         'financial_fee_for_invoice_point',
 
-        'oil_amount',
-        'oil_unit_price',
+        'empty_mileage',
+        'empty_consumption',
+        'empty_tax_point',
+
         'oil_mileage',
+        'oil_consumption',
+        'oil_unit_price',
+        'oil_tax_point',
+        'oil_amount',
         'financial_fee_for_oil_total',
         'financial_fee_for_oil_card',
         'financial_fee_for_oil_cash',
 
-        'gas_amount',
-        'gas_unit_price',
         'gas_mileage',
+        'gas_consumption',
+        'gas_unit_price',
+        'gas_tax_point',
+        'gas_amount',
         'financial_fee_for_gas_total',
         'financial_fee_for_gas_card',
         'financial_fee_for_gas_cash',
 
+        'toll_tax_point',
         'financial_fee_for_toll_total',
         'financial_fee_for_toll_etc',
         'financial_fee_for_toll_cash',
@@ -165,6 +184,7 @@ class WL_Common_Order extends Model
         'financial_fee_for_transfer_cost',
         'financial_fee_for_insurance_cost',
         'financial_fee_for_loan_cost',
+        'financial_fee_for_rent_cost',
         'financial_fee_for_others',
         'financial_description',
 
