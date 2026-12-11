@@ -903,6 +903,13 @@ class WLStaffController extends Controller
     }
 
 
+    // 【工单】标记
+    public function o1__order__item_marker__save()
+    {
+        return $this->order_repo->o1__order__item_marker__save(request()->all());
+    }
+
+
     // 【工单】【全部操作】操作记录
     public function o1__order__item_operation_record_list__datatable_query()
     {

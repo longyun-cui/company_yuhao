@@ -98,6 +98,39 @@
                     }
                 },
                 {
+                    "title": "标记",
+                    "className": "",
+                    "width": "40px",
+                    "data": "marker",
+                    "orderable": false,
+                    "fnCreatedCell": function (nTd, data, row, iRow, iCol) {
+                        if(row.is_completed != 1)
+                        {
+                            $(nTd).addClass('modal-show--for--info-select-set');
+                            $(nTd).attr('data-id',row.id).attr('data-name','订单类型');
+                            $(nTd).attr('data-key','car_owner_type').attr('data-value',data);
+                            $(nTd).attr('data-column-name','订单类型');
+                            if(data) $(nTd).attr('data-operate-type','edit');
+                            else $(nTd).attr('data-operate-type','add');
+                        }
+                    },
+                    render: function(data, type, row, meta) {
+                        if(data == '完成')
+                        {
+                            return '<i class="fa fa-check-square-o text-green"></i>';
+                        }
+                        else if(data == '已核对')
+                        {
+                            return '<i class="fa fa-check-square-o text-red"></i>';
+                        }
+                        else if(data == 11)
+                        {
+                            return '<small class="btn-xs bg-purple">外请</small>';
+                        }
+                        else return '<i class="fa fa-square-o text-black"></i>';
+                    }
+                },
+                {
                     "title": "类型",
                     "className": "",
                     "width": "60px",
@@ -1975,7 +2008,7 @@
                     "title": "操作",
                     "data": 'id',
                     "className": "",
-                    "width": "280px",
+                    "width": "300px",
                     "orderable": false,
                     render: function(data, type, row, meta) {
 
@@ -1984,13 +2017,20 @@
                         var $html_fee = '';
                         var $html_accounting = '';
                         var $html_calculation = '';
-                        var $html_operation_record = '<a class="btn btn-xs bg-default modal-show--for--order--item-operation-record" data-id="'+data+'">记录</a>';
-                        var $html_fee_record = '<a class="btn btn-xs bg-default modal-show--for--order-fee-record" data-id="'+data+'">费用记录</a>';
+                        var $html_operation_record = '';
+                        var $html_fee_record = '';
+                        var $html_marker = '';
+
+
+                        $html_operation_record = '<a class="btn btn-xs bg-default modal-show--for--order--item-operation-record" data-id="'+data+'">记录</a>';
+                        $html_fee_record = '<a class="btn btn-xs bg-default modal-show--for--order-fee-record" data-id="'+data+'">费用记录</a>';
 
 
                         $html_fee = '<a class="btn btn-xs modal-show--for--order--item-fee-create" data-id="'+data+'">费用</a>';
                         $html_calculation = '<a class="btn btn-xs order--item-financial--one-click-calculation" data-id="'+data+'">一键核对</a>';
                         $html_accounting = '<a class="btn btn-xs modal-show--for--order--item-financial--accounting-set" data-id="'+data+'">手工核对</a>';
+
+                        $html_marker = '<a class="btn btn-xs order--item--marker--summit" data-id="'+data+'">标记</a>';
 
                         // $html_detail = '<a class="btn btn-xs bg-primary item-modal-show--for--detail" data-id="'+data+'">详情</a>';
                         $html_detail = '<a class="btn btn-xs order--item--page--control" data-id="'+data+'" data-title="工单 '+data+'">详情</a>';
@@ -2001,6 +2041,7 @@
                             $html_calculation+
                             $html_accounting+
                             $html_operation_record+
+                            $html_marker+
                             $html_detail+
                             '';
                         return $html;

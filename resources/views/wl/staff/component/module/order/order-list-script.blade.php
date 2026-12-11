@@ -945,6 +945,63 @@
                 }
             });
         });
+        // 【工单】标记
+        $(".main-wrapper").off('click', ".order--item--marker--summit").on('click', ".order--item--marker--summit", function() {
+            var $that = $(this);
+            var $datatable_wrapper = $that.closest('.datatable-wrapper');
+            var $item_category = $datatable_wrapper.data('datatable-item-category');
+            var $table_id = $datatable_wrapper.find('table').filter('[id][id!=""]').attr("id");
+
+            layer.open({
+                time: 0
+                ,btn: ['确定', '取消']
+                ,title: '选择标记！'
+                ,content: '<select class="form-control form-filter" name="marker-result" style="width:160px;">'+
+                    '<option value ="">选择标记</option>'+
+                    '<option value ="完成"><i class="fa fa-check-square-o text-green"></i> 完成</option>'+
+                    '<option value ="已核对"><i class="fa fa-check-square-o text-red"></i> 已核对</option>'+
+                    '</select>'
+                ,yes: function(index){
+                    //
+                    $.post(
+                        "{{ url('/o1/order/item-marker') }}",
+                        {
+                            _token: $('meta[name="_token"]').attr('content'),
+                            operate: "order--item-marker",
+                            item_category: $item_category,
+                            item_id: $that.attr('data-id'),
+                            marker_result: $('select[name="marker-result"]').val()
+                        },
+                        'json'
+                    )
+                        .done(function($response, status, jqXHR) {
+                            layer.close(index);
+                            console.log('#'+$that.attr('id')+'.post.done.');
+
+                            $response = JSON.parse($response);
+                            if(!$response.success)
+                            {
+                                if($response.msg) layer.msg($response.msg);
+                            }
+                            else
+                            {
+                                $('#'+$table_id).DataTable().ajax.reload(null,false);
+                            }
+                        })
+                        .fail(function(jqXHR, status, error) {
+                            console.log('#'+$that.attr('id')+'.post.fail.');
+                            layer.msg('服务器错误！');
+
+                        })
+                        .always(function(jqXHR, status) {
+                            console.log('#'+$that.attr('id')+'.post.always.');
+                            layer.closeAll('loading');
+                        });
+
+
+                }
+            });
+        });
 
 
 

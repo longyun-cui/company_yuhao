@@ -1795,6 +1795,109 @@ class WLStaffOrderRepository {
 
     }
 
+    // 【工单】标记
+    public function o1__order__item_marker__save($post_data)
+    {
+        $messages = [
+            'operate.required' => 'operate.required.',
+            'item_id.required' => 'item_id.required.',
+        ];
+        $v = Validator::make($post_data, [
+            'operate' => 'required',
+            'item_id' => 'required',
+        ], $messages);
+        if ($v->fails())
+        {
+            $messages = $v->errors();
+            return response_error([],$messages->first());
+        }
+
+
+        $operate = $post_data["operate"];
+        if($operate != 'order--item-marker') return response_error([],"参数【operate】有误！");
+        $id = $post_data["item_id"];
+        if(intval($id) !== 0 && !$id) return response_error([],"参数[ID]有误！");
+
+        $this->get_me();
+        $me = $this->me;
+
+        // 判断用户操作权限
+        if(!in_array($me->user_type,[0,1,9,11])) return response_error([],"你没有操作权限！");
+
+        // 判断对象是否合法
+        $mine = WL_Common_Order::find($id);
+        if(!$mine) return response_error([],"该【工单】不存在，刷新页面重试！");
+        if(in_array($me->user_type,[88]) && $mine->creator_id != $me->id) return response_error([],"该内容不是你的，你不能操作！");
+
+        $marker = $post_data["marker_result"];
+
+        $datetime = date('Y-m-d H:i:s');
+        $date = date("Y-m-d");
+        $time = time();
+
+
+        $operation_record_data = [];
+
+        $record_data["operate_category"] = 1;
+        $record_data["operate_type"] = 11;
+        $record_data["client_id"] = $mine->client_id;
+        $record_data["project_id"] = $mine->project_id;
+        $record_data["order_id"] = $id;
+        $record_data["creator_id"] = $me->id;
+        $record_data["team_id"] = $me->team_id;
+        $record_data["department_id"] = $me->department_id;
+        $record_data["company_id"] = $me->company_id;
+//        $record_data["custom_date"] = $fee_data["fee_datetime"];
+//        $record_data["custom_datetime"] = $fee_data["fee_datetime"];
+
+        $operation = [];
+        $operation['operation'] = 'item.marker';
+        $operation['field'] = 'is_marker';
+        $operation['title'] = '标记';
+        $operation['before'] = '';
+        $operation['after'] = $marker;
+        $operation_record_data[] = $operation;
+
+        $record_data["content"] = json_encode($operation_record_data);
+
+
+
+        // 启动数据库事务
+        DB::beginTransaction();
+        try
+        {
+            $mine->marker = $marker;
+            $bool = $mine->save();
+            if(!$bool) throw new Exception("WL_Common_Order--update--fail");
+            else
+            {
+                $order_operation_record = new WL_Common_Order_Operation_Record;
+                $bool_op = $order_operation_record->fill($record_data)->save();
+                if($bool_op)
+                {
+                    $mine->last_operation_datetime = $datetime;
+                    $mine->last_operation_date = $datetime;
+                    $bool_order = $mine->save();
+                    if(!$bool_order) throw new Exception("WL_Common_Order--update--fail");
+                }
+                else throw new Exception("WL_Common_Order_Operation_Record--insert--fail");
+            }
+
+            DB::commit();
+
+            return response_success([],"发布成功!");
+        }
+        catch (Exception $e)
+        {
+            DB::rollback();
+            $msg = '操作失败，请重试！';
+            $msg = $e->getMessage();
+//            exit($e->getMessage());
+            return response_fail([],$msg);
+        }
+
+    }
+
 
 
 
@@ -3831,7 +3934,7 @@ class WLStaffOrderRepository {
         if(intval($item_id) !== 0 && !$item_id) return response_error([],"参数[ID]有误！");
 
 
-        $order = WL_Common_Order::with([])->withTrashed()->find($item_id);
+        $order = WL_Common_Order::withTrashed()->with([])->find($item_id);
         if(!$order) return response_error([],"【订单】不存在警告，请刷新页面重试！");
 
 

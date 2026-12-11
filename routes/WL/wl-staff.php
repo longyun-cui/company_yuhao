@@ -242,7 +242,9 @@ Route::group(['middleware' => ['wl.staff.login']], function () {
     // 【工单】发布
     Route::post('/o1/order/item-publish', $controller.'@o1__order__item_publish');
     // 【工单】完成
-    Route::post('/o1/order/item-publish', $controller.'@o1__order__item_publish');
+    Route::post('/o1/order/item-complete', $controller.'@o1__order__item_complete');
+    // 【工单】标记
+    Route::post('/o1/order/item-marker', $controller.'@o1__order__item_marker__save');
     // 【工单】操作记录
     Route::post('/o1/order/item-operation-record-list/datatable-query', $controller.'@o1__order__item_operation_record_list__datatable_query');
     Route::post('/o1/order/item-journey-record-list/datatable-query', $controller.'@o1__order__item_journey_record_list__datatable_query');
