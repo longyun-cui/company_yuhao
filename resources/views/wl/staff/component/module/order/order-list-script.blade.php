@@ -1551,6 +1551,7 @@
                         $modal.find('input[name="operate[type]"]').val('edit');
                         $modal.find('input[name="operate[id]"]').val($that.attr('data-id'));
 
+                        $modal.find('input[name="accounting_freight_amount"]').val(parseFloat($response.data.freight_amount));
                         $modal.find('input[name="accounting_freight_cash"]').val(parseFloat($response.data.financial_receipt_for_freight_cash));
                         $modal.find('input[name="accounting_freight_oil_card"]').val(parseFloat($response.data.financial_receipt_for_freight_oil_card));
 

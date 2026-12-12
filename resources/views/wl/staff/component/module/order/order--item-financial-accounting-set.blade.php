@@ -27,8 +27,11 @@
                     <div class="form-group">
                         <label class="control-label col-md-3"><sup class="text-red">*</sup> 运费现金 & 运费油卡</label>
                         <div class="col-md-9 ">
+{{--                            <div class="col-sm-6 col-md-6 padding-0">--}}
+{{--                                <input type="text" class="form-control" name="accounting_freight_cash" placeholder="运费现金" />--}}
+{{--                            </div>--}}
                             <div class="col-sm-6 col-md-6 padding-0">
-                                <input type="text" class="form-control" name="accounting_freight_cash" placeholder="运费现金" />
+                                <input type="text" class="form-control" name="accounting_freight_amount" placeholder="运费现金" />
                             </div>
                             <div class="col-sm-6 col-md-6 padding-0">
                                 <input type="text" class="form-control" name="accounting_freight_oil_card" placeholder="运费油卡" />
