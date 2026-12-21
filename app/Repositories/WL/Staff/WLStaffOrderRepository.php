@@ -3971,6 +3971,32 @@ class WLStaffOrderRepository {
 //            $order_update_date['financial_cost_total'] = $financial_cost_total;
 //        }
 
+        // 订单扣款
+        $financial_deduction_total = (float)$post_data['accounting_deduction'];
+        if((float)$order->financial_deduction_total != $financial_deduction_total)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_deduction_total';
+            $operation['title'] = '订单扣款';
+            $operation['before'] = (float)$order->financial_deduction_total;
+            $operation['after'] = $financial_deduction_total;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_deduction_total'] = $financial_deduction_total;
+        }
+        // 司机罚款
+        $financial_fine_total = (float)$post_data['accounting_fine'];
+        if((float)$order->financial_fine_total != $financial_fine_total)
+        {
+            $operation = [];
+            $operation['field'] = 'financial_fine_total';
+            $operation['title'] = '司机罚款';
+            $operation['before'] = (float)$order->financial_fine_total;
+            $operation['after'] = $financial_fine_total;
+            $operation_record_data[] = $operation;
+
+            $order_update_date['financial_fine_total'] = $financial_fine_total;
+        }
 
         // 费用备注
         $financial_description = trim($post_data['accounting_description']);
@@ -4011,6 +4037,16 @@ class WLStaffOrderRepository {
             $order = WL_Common_Order::lockForUpdate()->find($operate_id);
             $bool_order = $order->fill($order_update_date)->save();
             if(!$bool_order) throw new Exception("WL_Common_Order--update--fail");
+
+            $order->financial_cost_total = ($order->financial_cost_for_invoice
+                + $order->financial_cost_for_fuel
+                + $order->financial_cost_for_toll
+                + $order->financial_cost_for_driver
+                + $order->financial_cost_for_vehicle
+                + $order->financial_cost_for_others
+            );
+            $bool = $order->save();
+            if(!$bool) throw new Exception("WL_Common_Order--update--fail");
 
             $order_operation_record = new WL_Common_Order_Operation_Record;
             $bool_oor = $order_operation_record->fill($record_data)->save();

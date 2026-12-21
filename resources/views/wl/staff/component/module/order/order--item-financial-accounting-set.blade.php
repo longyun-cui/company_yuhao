@@ -223,6 +223,28 @@
                                 </tbody>
                             </table>
                         </div>
+
+
+                        <label class="control-label col-md-1 clear-left">扣款&罚款</label>
+                        <div class="col-md-11 ">
+                            <table class="table margin-bottom-8px">
+                                <tbody>
+                                <tr>
+                                    <th>订单扣款</th>
+                                    <th>司机罚款</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="text" class="form-control" name="accounting_deduction" placeholder="订单扣款" />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" name="accounting_fine" placeholder="司机罚款" />
+                                    </td>
+                                </tbody>
+                            </table>
+                        </div>
+
+
                     </div>
 
                     {{--备注--}}

@@ -1612,6 +1612,12 @@
                         $modal.find('input[name="accounting_urea"]').val(parseFloat($response.data.financial_fee_for_urea_cost));
 
                         $modal.find('input[name="accounting_others"]').val(parseFloat($response.data.financial_fee_for_others));
+
+
+                        $modal.find('input[name="accounting_deduction"]').val(parseFloat($response.data.financial_deduction_total));
+                        $modal.find('input[name="accounting_fine"]').val(parseFloat($response.data.financial_fine_total));
+
+
                         $modal.find('textarea[name="accounting_description"]').val($response.data.financial_description);
 
 

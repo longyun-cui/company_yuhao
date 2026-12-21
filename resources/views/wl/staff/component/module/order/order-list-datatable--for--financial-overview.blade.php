@@ -766,15 +766,15 @@
                 },
                 {
                     "title": "总费用",
-                    "name": "financial_expense_total",
-                    "data": "financial_expense_total",
+                    "name": "financial_cost_total",
+                    "data": "financial_cost_total",
                     "className": "text-center bg-fee",
                     "width": "60px",
                     "orderable": false,
                     "fnCreatedCell": function (nTd, data, row, iRow, iCol) {
                         $(nTd).attr('data-id',row.id);
                         $(nTd).attr('data-name','总费用');
-                        $(nTd).attr('data-key','financial_expense_total');
+                        $(nTd).attr('data-key','financial_cost_total');
                         $(nTd).attr('data-value',parseFloat(data));
                     },
                     render: function(data, type, row, meta) {
@@ -825,22 +825,24 @@
                     "title": "利润",
                     "name": "financial_profit",
                     "data": "id",
-                    "className": "text-center bg-fee _bold_",
+                    "className": "text-center bg-fee _bold",
                     "width": "60px",
                     "orderable": false,
                     "fnCreatedCell": function (nTd, data, row, iRow, iCol) {
                         if(row.is_published != 0)
                         {
-                            var $profit = parseFloat(row.freight_amount - row.financial_deduction_total - row.financial_expense_total);
+                            var $profit = parseFloat(row.freight_amount - row.financial_deduction_total - row.financial_cost_total);
                             // $(nTd).addClass('color-green');
                             $(nTd).addClass('item-modal-show--for--finance');
                             $(nTd).attr('data-type','all');
-                            $(nTd).attr('data-id',row.id).attr('data-name','利润');
-                            $(nTd).attr('data-key','financial_profit').attr('data-value',parseFloat($profit));
+                            $(nTd).attr('data-id',row.id);
+                            $(nTd).attr('data-name','利润');
+                            $(nTd).attr('data-key','financial_profit');
+                            $(nTd).attr('data-value',parseFloat($profit));
                         }
                     },
                     render: function(data, type, row, meta) {
-                        var $profit = parseFloat(row.freight_amount - row.financial_deduction_total - row.financial_expense_total);
+                        var $profit = parseFloat(row.freight_amount - row.financial_deduction_total - row.financial_cost_total);
                         return parseFloat($profit.toFixed(2));
                     }
                 },
@@ -866,16 +868,6 @@
                         return data;
 //                            if(data) return '<small class="btn-xs bg-yellow">查看</small>';
 //                            else return '';
-                    }
-                },
-                {
-                    "title": "创建人",
-                    "data": "creator_id",
-                    "className": "",
-                    "width": "80px",
-                    "orderable": false,
-                    render: function(data, type, row, meta) {
-                        return row.creator == null ? '未知' : '<a target="_blank" href="/user/'+row.creator.id+'">'+row.creator.name+'</a>';
                     }
                 },
                 {
