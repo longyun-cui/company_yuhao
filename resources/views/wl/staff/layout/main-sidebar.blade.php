@@ -371,7 +371,7 @@
             </li>
             @endif
             {{--工单列表--}}
-            @if(in_array($me->staff_category,[0,1,9,31]))
+            @if(in_array($me->staff_category,[0,1,9,31,81]))
             <li class="treeview _none-">
                 <a class="tab-control datatable-control"
                    data-type="create"
