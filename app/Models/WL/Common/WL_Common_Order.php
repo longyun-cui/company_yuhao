@@ -127,10 +127,12 @@ class WL_Common_Order extends Model
 
         'financial_cost_total',
         'financial_cost_for_invoice',
+        'financial_cost_for_fuel',
         'financial_cost_for_oil',
         'financial_cost_for_empty',
         'financial_cost_for_toll',
         'financial_cost_for_driver',
+        'financial_cost_for_vehicle',
         'financial_cost_for_others',
 
         'financial_profile',
@@ -140,6 +142,12 @@ class WL_Common_Order extends Model
         'financial_fee_for_invoice_total',
         'financial_fee_for_invoice_amount',
         'financial_fee_for_invoice_point',
+
+
+        'fuel_unit_price',
+        'fuel_consumption',
+        'fuel_mileage',
+
 
         'empty_mileage',
         'empty_consumption',

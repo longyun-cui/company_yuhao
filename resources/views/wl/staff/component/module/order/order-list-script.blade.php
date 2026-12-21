@@ -1552,8 +1552,18 @@
                         $modal.find('input[name="operate[id]"]').val($that.attr('data-id'));
 
                         $modal.find('input[name="accounting_freight_amount"]').val(parseFloat($response.data.freight_amount));
-                        $modal.find('input[name="accounting_freight_cash"]').val(parseFloat($response.data.financial_receipt_for_freight_cash));
-                        $modal.find('input[name="accounting_freight_oil_card"]').val(parseFloat($response.data.financial_receipt_for_freight_oil_card));
+                        $modal.find('input[name="accounting_freight_oil_card"]').val(parseFloat($response.data.freight_oil_card_amount));
+                        $modal.find('input[name="accounting_freight_extra_amount"]').val(parseFloat($response.data.freight_extra_amount));
+
+                        $modal.find('input[name="accounting_external_car_price"]').val(parseFloat($response.data.external_car_price));
+
+
+                        $modal.find('input[name="accounting_cost_invoice"]').val(parseFloat($response.data.financial_cost_for_invoice));
+                        $modal.find('input[name="accounting_cost_fuel"]').val(parseFloat($response.data.financial_cost_for_fuel));
+                        $modal.find('input[name="accounting_cost_toll"]').val(parseFloat($response.data.financial_cost_for_toll));
+                        $modal.find('input[name="accounting_cost_driver"]').val(parseFloat($response.data.financial_cost_for_driver));
+                        $modal.find('input[name="accounting_cost_vehicle"]').val(parseFloat($response.data.financial_cost_for_vehicle));
+                        $modal.find('input[name="accounting_cost_others"]').val(parseFloat($response.data.financial_cost_for_others));
 
                         $modal.find('input[name="accounting_invoice_total"]').val(parseFloat($response.data.financial_receipt_for_invoice_total));
                         $modal.find('input[name="accounting_invoice_amount"]').val(parseFloat($response.data.financial_receipt_for_invoice_amount));
@@ -1562,6 +1572,10 @@
                         $modal.find('input[name="accounting_fee_invoice_total"]').val(parseFloat($response.data.financial_fee_for_invoice_total));
                         $modal.find('input[name="accounting_fee_invoice_amount"]').val(parseFloat($response.data.financial_fee_for_invoice_amount));
                         $modal.find('input[name="accounting_fee_invoice_point"]').val(parseFloat($response.data.financial_fee_for_invoice_point));
+
+                        $modal.find('input[name="accounting_fuel_unit_price"]').val(parseFloat($response.data.fuel_unit_price));
+                        $modal.find('input[name="accounting_fuel_consumption"]').val(parseFloat($response.data.fuel_consumption));
+                        $modal.find('input[name="accounting_fuel_mileage"]').val(parseFloat($response.data.fuel_mileage));
 
                         $modal.find('input[name="accounting_oil_total"]').val(parseFloat($response.data.financial_fee_for_oil_total));
                         $modal.find('input[name="accounting_oil_card"]').val(parseFloat($response.data.financial_fee_for_oil_card));
@@ -1594,6 +1608,8 @@
                         $modal.find('input[name="accounting_transfer"]').val(parseFloat($response.data.financial_fee_for_transfer_cost));
                         $modal.find('input[name="accounting_insurance"]').val(parseFloat($response.data.financial_fee_for_insurance_cost));
                         $modal.find('input[name="accounting_loan"]').val(parseFloat($response.data.financial_fee_for_loan_cost));
+                        $modal.find('input[name="accounting_rent"]').val(parseFloat($response.data.financial_fee_for_rent_cost));
+                        $modal.find('input[name="accounting_urea"]').val(parseFloat($response.data.financial_fee_for_urea_cost));
 
                         $modal.find('input[name="accounting_others"]').val(parseFloat($response.data.financial_fee_for_others));
                         $modal.find('textarea[name="accounting_description"]').val($response.data.financial_description);

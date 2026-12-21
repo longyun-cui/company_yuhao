@@ -371,14 +371,36 @@
             </li>
             @endif
             {{--工单列表--}}
+            @if(in_array($me->staff_category,[0,1,9,31]))
+            <li class="treeview _none-">
+                <a class="tab-control datatable-control"
+                   data-type="create"
+                   data-unique="y"
+                   data-id="order-list--for--financial-overview"
+                   data-title='订单(财务概览)'
+                   data-content='<i class="fa fa-file-text text-red"></i> 订单(财务概览)'
+                   data-icon='<i class="fa fa-file-text text-red"></i>'
+
+                   data-datatable-type="create"
+                   data-datatable-unique="y"
+                   data-datatable-id="datatable-order-list--for--financial-overview"
+                   data-datatable-target="order-list--for--financial-overview"
+                   data-datatable-clone-object="order-list--for--financial-overview--clone"
+                >
+                    <i class="fa fa-file-text text-red"></i>
+                    <span>订单(财务概览)</span>
+                </a>
+            </li>
+            @endif
+            {{--工单列表--}}
             @if(in_array($me->staff_category,[0,1,9,31,81]))
             <li class="treeview _none-">
                 <a class="tab-control datatable-control"
                    data-type="create"
                    data-unique="y"
                    data-id="order-list--for--financial"
-                   data-title='订单列表(财务)'
-                   data-content='<i class="fa fa-file-text text-red"></i> 订单列表(财务用)'
+                   data-title='订单(财务明细)'
+                   data-content='<i class="fa fa-file-text text-red"></i> 订单(财务明细)'
                    data-icon='<i class="fa fa-file-text text-red"></i>'
 
                    data-datatable-type="create"
@@ -388,7 +410,7 @@
                    data-datatable-clone-object="order-list--for--financial--clone"
                 >
                     <i class="fa fa-file-text text-red"></i>
-                    <span>订单列表(财务)</span>
+                    <span>订单(财务明细)</span>
                 </a>
             </li>
             @endif

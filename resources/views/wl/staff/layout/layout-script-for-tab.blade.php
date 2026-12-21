@@ -218,6 +218,10 @@
                 {
                     Datatable__for__Order_List__Duplicate('#'+$config.id);
                 }
+                else if($id == "datatable-order-list--for--financial-overview")
+                {
+                    Datatable__for__Order_List__Financial_Overview('#'+$config.id);
+                }
                 else if($id == "datatable-order-list--for--financial")
                 {
                     Datatable__for__Order_List__Financial('#'+$config.id);
