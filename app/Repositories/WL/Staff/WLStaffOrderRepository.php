@@ -3282,7 +3282,7 @@ class WLStaffOrderRepository {
         {
             $operation = [];
             $operation['field'] = 'financial_cost_for_others';
-            $operation['title'] = '其他费用(支出)';
+            $operation['title'] = '其他费用';
             $operation['before'] = (float)$order->financial_cost_for_others;
             $operation['after'] = $financial_cost_for_others;
             $operation_record_data[] = $operation;
